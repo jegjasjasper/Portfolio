@@ -11,7 +11,11 @@ public:
     int vy;
     int mass;
 
-    Particle(int p){
+    int p;
+
+    Particle(int id, int px, int py, int pvx, int pvy, int m) 
+        : p(id), x(px), y(py), vx(pvx), vy(pvy), mass(m) 
+    {
 
         std::cout << "Particle created: " << p << '\n';
 
@@ -19,7 +23,7 @@ public:
 
     ~Particle(){
         
-        std::cout << "Particle destroyed: " << int p;     
+        std::cout << "Particle destroyed: " << p << '\n';     
 
     }
 
@@ -31,27 +35,63 @@ public:
 class ParticleSystem {
 public:
     std::vector<Particle> particle;
+    int total;
 
-    void addParticle(){
+    void addParticle(int p, int x, int y, int vx, int vy, int mass){
+        particle.emplace_back(p, x, y, vx, vy, mass);
+    }
 
-    for(auto* p : particle){
-        total += p.mass;
+    void displayParticles(){
+       
+    std::cout << "Particle System:" << '\n';
+
+       for(auto& pe : particle){
+          std::cout << "Particle " << pe.p << ": Position(" << pe.x << ", " << pe.y << "), Mass: " << pe.mass << "\n";
+       }
+
     }
 
 
+    void getTotalMass(){
+    
+    total = 0;
+
+        for(auto& pe : particle){
+            total += pe.mass;
+        }
+
+    std::cout << "Total Mass: " << total << '\n';
     }
 
+    /*void addParticle(){
+        total = 0;
 
-}
+        for(auto& p : particle){
+            total += p.mass;
+        }
+
+
+    }*/
+
+
+};
 
 
 
 int main(){
 
-    Particle p1(1);
-    Particle p2(2);
-    Particle p3(3);
+    ParticleSystem ParSys;
 
+    ParSys.addParticle(1, 1, 2, 3, 4, 10);
+    ParSys.addParticle(2, 2, 3, 4, 5, 15);
+    ParSys.addParticle(3, 3, 4, 5, 6, 20);
+
+    ParSys.displayParticles();
+
+    ParSys.getTotalMass();
+
+
+    
 
 
 
