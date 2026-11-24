@@ -37,6 +37,10 @@ public:
     std::vector<Particle> particle;
     int total;
 
+    ParticleSystem() {
+        particle.reserve(10);
+    }
+
     void addParticle(int p, int x, int y, int vx, int vy, int mass){
         particle.emplace_back(p, x, y, vx, vy, mass);
     }
