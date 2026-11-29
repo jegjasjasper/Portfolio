@@ -1,0 +1,49 @@
+#include <iostream>
+#include <thread>
+#include <atomic>
+#include <vector>
+
+std::atomic<int> inventory(10000);
+std::atomic<int> totalReserved(0);
+
+void reserveProducts(int repetitions) {
+
+    for (int i = 0; i < repetitions; i++) {
+
+        int expected = inventory.load(
+            std::memory_order_relaxed
+        );
+
+        if(expected > 0){
+
+        // Implement CAS reservation
+            inventory.compare_exchange_weak(expected, expected - 1);
+            totalReserved.fetch_add(1, std::memory_order_relaxed);
+        }        
+
+    }
+}
+
+int main() {
+
+    const int THREAD_COUNT = 8;
+    const int REPETITIONS = 2000;
+
+    std::vector<std::thread> workers;
+
+    for (int i = 0; i < THREAD_COUNT; i++) {
+        workers.emplace_back(
+            reserveProducts, REPETITIONS
+        );
+    }
+
+    for (auto& worker : workers) {
+        worker.join();
+    }
+
+    std::cout << "Remaining inventory: "
+              << inventory.load() << '\n';
+
+    std::cout << "Total reserved: "
+              << totalReserved.load() << '\n';
+}
