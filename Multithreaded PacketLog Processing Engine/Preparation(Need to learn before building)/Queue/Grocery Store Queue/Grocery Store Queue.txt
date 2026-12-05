@@ -1,0 +1,46 @@
+#include <iostream>
+#include <queue>
+
+int main() {
+
+    std::queue<int> customers;
+    int temp_stored;
+
+    // Insert five customers
+    customers.push(101);
+    customers.push(102);
+    customers.push(103);
+    customers.push(104);
+    customers.push(105);
+
+    // Display front, back, and size
+    std::cout << "front customer's ID: " << customers.front() << '\n';
+    std::cout << "back customer's ID: " << customers.back() << '\n';
+    std::cout << "queue's size: " << customers.size() << '\n';
+    std::cout << std::endl;
+
+    // Serve three customers
+    temp_stored = customers.front();
+    customers.pop();
+    std::cout << "served customer's ID: " << temp_stored << '\n';
+    temp_stored = customers.front();
+    customers.pop();
+    std::cout << "served customer's ID: " << temp_stored << '\n';
+    temp_stored = customers.front();
+    customers.pop();
+    std::cout << "served customer's ID: " << temp_stored << '\n';
+    std::cout << std::endl;
+
+    // Display remaining customers
+
+    if(!customers.empty()){
+    std::cout << "New front and size of customer's ID\n";
+    std::cout << "front customer's ID: " << customers.front() << '\n';
+    std::cout << "back customer's ID: " << customers.back() << '\n';
+    std::cout << "queue's size: " << customers.size() << '\n';
+    std::cout << std::endl;
+    }
+    
+
+    return 0;
+}
