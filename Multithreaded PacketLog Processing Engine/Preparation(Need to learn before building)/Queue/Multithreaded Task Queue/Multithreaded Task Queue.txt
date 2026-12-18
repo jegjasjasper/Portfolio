@@ -1,0 +1,72 @@
+#include <iostream>
+#include <thread>
+#include <mutex>
+#include <condition_variable>
+#include <queue>
+#include <atomic>
+#include <vector>
+
+struct DownloadTask {
+    int taskID;
+    int fileSizeMB;
+};
+
+std::queue<DownloadTask> taskQueue;
+
+std::mutex queueMutex;
+std::condition_variable taskAvailable;
+
+std::atomic<int> completedDownloads(0);
+
+bool producersFinished = false;
+
+void producer(int producerID) {
+
+    // Generate ten download tasks
+
+    // Insert each task into the queue
+
+    // Notify a worker
+}
+
+void worker(int workerID) {
+
+    while (true) {
+
+        // Wait for a task or producer shutdown
+        std::unique_lock<std::mutex> ul(queueMutex);
+        taskAvailable.wait(ul, [amount] { return balance >= amount;  });
+
+        // Retrieve a task from the queue
+
+        // Process the task
+
+        // Increment completedDownloads
+    }
+}
+
+int main() {
+
+    const int PRODUCER_COUNT = 2;
+    const int WORKER_COUNT = 3;
+
+    std::vector<std::thread> producers;
+    std::vector<std::thread> workers;
+
+    // Start workers
+
+    // Start producers
+
+    // Join producers
+
+    // Signal that producers have finished
+
+    // Notify all workers
+
+    // Join workers
+
+    std::cout << "Completed downloads: "
+              << completedDownloads.load() << '\n';
+
+    return 0;
+}

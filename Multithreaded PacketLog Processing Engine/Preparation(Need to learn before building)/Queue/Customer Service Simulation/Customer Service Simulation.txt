@@ -1,0 +1,87 @@
+#include <iostream>
+#include <queue>
+#include <string>
+
+struct Customer {
+    int id;
+    std::string requestType;
+    int processingTime;
+};
+
+std::queue<Customer> serviceQueue;
+int total_served = 0;
+int total_time = 0;
+double avg_time = 0;
+
+int totalServed = 0;
+int totalProcessingTime = 0;
+
+void addCustomer(
+    int id,
+    std::string request,
+    int time
+) {
+
+    // Insert customer into queue
+    Customer new_customer;
+    new_customer.id = id;
+    new_customer.requestType = request;
+    new_customer.processingTime = time;
+    serviceQueue.push(new_customer);
+
+}
+
+void processCustomer() {
+
+    // Check whether queue is empty
+    if(!serviceQueue.empty()){
+
+    // Access front customer
+    Customer stored_customer = serviceQueue.front();
+    std::cout << "ID: " << stored_customer.id << " ";
+    std::cout << "Type: " << stored_customer.requestType << " ";
+    std::cout << "ID: " << stored_customer.processingTime << '\n';
+
+    // Update statistics
+    total_served += 1;
+    total_time += stored_customer.processingTime;
+    if(serviceQueue.size() == 1){
+        avg_time = (double) total_time / total_served;
+    }
+
+
+    // Remove customer
+    serviceQueue.pop();
+
+    
+
+    }
+
+}
+
+int main() {
+
+    // Insert ten customers
+    addCustomer(100, "Order Steam deck", 5);
+    addCustomer(101, "Refund a video game", 5);
+    addCustomer(102, "Order a video game", 200);
+    addCustomer(103, "Pre-order a video game", 5);
+    addCustomer(104, "Update the steam app", 20);
+    addCustomer(105, "Add video games to wishlist", 5);
+    addCustomer(106, "ask customer service", 100);
+    addCustomer(107, "return broken steam deck", 5);
+    addCustomer(108, "review a video game", 50);
+    addCustomer(109, "Download DLC", 200);
+
+    // Process all customers
+    while(!serviceQueue.empty()){
+        processCustomer();
+    }
+
+    // Display statistics
+    std::cout << "Total customers served: " << total_served << std::endl;
+    std::cout << "Total processing time: " << total_time << std::endl;
+    std::cout << "Average processing time: " << avg_time << std::endl;
+
+    return 0;
+}

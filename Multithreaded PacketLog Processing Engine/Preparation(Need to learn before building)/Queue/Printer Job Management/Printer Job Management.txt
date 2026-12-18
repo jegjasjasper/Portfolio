@@ -1,0 +1,71 @@
+#include <iostream>
+#include <queue>
+#include <string>
+
+struct PrintJob {
+
+    int jobID;
+    std::string documentName;
+    int pages;
+
+    PrintJob(int id, std::string name, int p)
+        : jobID(id), documentName(name), pages(p) {}
+};
+
+int main() {
+
+    std::queue<PrintJob> printerQueue;
+    std::queue<PrintJob> backupQueue;
+    PrintJob Process_job(0, "", 0);
+
+    // Insert print jobs
+    PrintJob job1(100, "Thesis", 50);
+    printerQueue.push(job1);
+    PrintJob job2(101, "Portfolio", 55);
+    printerQueue.push(job2);
+    PrintJob job3(102, "Project", 5);
+    printerQueue.push(job2);
+    printerQueue.emplace(103, "Report", 8);
+    printerQueue.emplace(104, "Activity", 2);
+    
+
+    // Display the first print job
+    std::cout << "ID: " << printerQueue.front().jobID << '\n';
+    std::cout << "document Name: " << printerQueue.front().documentName << '\n';
+    std::cout << "pages: " << printerQueue.front().pages << '\n';
+    std::cout << std::endl;
+
+    // Process two jobs
+    Process_job = printerQueue.front();
+    std::cout << "Name: " << Process_job.documentName << " ID: " << Process_job.jobID << " Pages: " << Process_job.pages << '\n';
+    printerQueue.pop();
+    Process_job = printerQueue.front();
+    std::cout << "Name: " << Process_job.documentName << " ID: " << Process_job.jobID << " Pages: " << Process_job.pages << '\n';
+    printerQueue.pop();
+    std::cout << std::endl;
+    
+
+    // Insert jobs into backupQueue
+    backupQueue.emplace(200, "Chapter 1", 66);
+    backupQueue.emplace(201, "Chapter 2", 62);
+    
+
+    // Swap queues
+    printerQueue.swap(backupQueue);
+
+    // Display final queue information
+    std::cout << "=== printerQueue New information ===\n";
+    std::cout << "ID: " << printerQueue.front().jobID << '\n';
+    std::cout << "document Name: " << printerQueue.front().documentName << '\n';
+    std::cout << "pages: " << printerQueue.front().pages << '\n';
+    std::cout << "size: " << printerQueue.size() << '\n';
+    std::cout << std::endl;
+    std::cout << "=== backupQueue New information ===\n";
+    std::cout << "ID: " << backupQueue.front().jobID << '\n';
+    std::cout << "document Name: " << backupQueue.front().documentName << '\n';
+    std::cout << "pages: " << backupQueue.front().pages << '\n';
+    std::cout << "size: " << backupQueue.size() << '\n';
+    std::cout << std::endl;
+
+    return 0;
+}
