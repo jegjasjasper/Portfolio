@@ -86,9 +86,9 @@ int main(){
 
     ParticleSystem ParSys;
 
-    ParSys.addParticle(1, 1, 2, 3, 4, 10);
-    ParSys.addParticle(2, 2, 3, 4, 5, 15);
-    ParSys.addParticle(3, 3, 4, 5, 6, 20);
+    ParSys.addParticle(1, 1, 2, 3, 4, 5);
+    ParSys.addParticle(2, 3, 4, 4, 5, 10);
+    ParSys.addParticle(3, 5, 6, 5, 6, 15);
 
     ParSys.displayParticles();
 

@@ -1,0 +1,109 @@
+#include <iostream>
+#include <memory>
+
+class PhysicsObject {
+public:
+
+    PhysicsObject() {
+
+        std::cout << "PhysicsObject created\n";
+
+    }
+
+
+    virtual ~PhysicsObject() {
+
+        std::cout << "PhysicsObject destroyed\n";
+
+    }
+    
+
+};
+
+
+class RigidBody : public PhysicsObject {
+public:
+
+    RigidBody() {
+
+        std::cout << "RigidBody created\n";
+        std::cout << '\n';
+
+    }
+
+    ~RigidBody() {
+
+        std::cout << "RigidBody destroyed\n";
+
+    }
+
+};
+
+
+
+class Collider : public PhysicsObject {
+public:
+    
+    Collider() {
+
+        std::cout << "Collider created\n";
+        std::cout << '\n';
+
+    }
+
+    ~Collider() {
+
+        std::cout << "Collider destroyed\n";
+
+    }
+
+};
+
+
+
+int main(){
+
+    std::unique_ptr<PhysicsObject> Phy_Obj_1 = std::make_unique<RigidBody>();
+
+    std::unique_ptr<PhysicsObject> Phy_Obj_2 = std::move(Phy_Obj_1);
+
+    std::cout << "Transferring ownership...\n";
+    std::cout << std::endl;
+
+    if(!Phy_Obj_1) std::cout << "Original pointer: Empty\n";
+    if(Phy_Obj_2) std::cout << "New pointer: Owns RigidBody\n";
+    std::cout << std::endl;
+
+
+    std::shared_ptr<PhysicsObject> Shared_Obj_1 = std::make_shared<Collider>();
+
+    std::cout << "Shared Collider Count: " << Shared_Obj_1.use_count() << '\n';
+    std::cout << std::endl;
+
+    std::cout << "Creating another owner...\n";
+    std::cout << std::endl;
+    std::shared_ptr<PhysicsObject> Shared_Obj_2 = Shared_Obj_1;
+
+
+    std::cout << "Shared Collider Count: " << Shared_Obj_1.use_count() << '\n';
+    std::cout << std::endl;
+
+    std::cout << "Releasing one owner...\n";
+    std::cout << std::endl;
+
+    Shared_Obj_2.reset();
+
+    std::cout << "Shared Collider Count: " << Shared_Obj_1.use_count() << '\n';
+    std::cout << std::endl;
+
+    std::cout << "Destroying remaining objects...";
+    std::cout << std::endl;
+
+    Shared_Obj_1.reset();
+
+
+
+
+return 0;
+
+}
