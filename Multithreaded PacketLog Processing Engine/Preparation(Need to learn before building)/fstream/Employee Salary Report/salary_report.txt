@@ -1,0 +1,23 @@
+EMPLOYEE SALARY REPORT
+Employee: Aaroon
+ID: 100
+Salary: 2000
+
+Employee: Banner
+ID: 101
+Salary: 1900
+
+Employee: Cammy
+ID: 102
+Salary: 2100
+
+Employee: Dan
+ID: 103
+Salary: 2200
+
+Employee: Edgar
+ID: 104
+Salary: 2500
+
+Total Salary: 10700
+Average Salary: 2140
